@@ -21,6 +21,30 @@ Canonical style reference for all stayd apps. When starting a new project, copy 
 - Horizontal logo for headers/nav; stacked logo for splash/loading/icons
 - Logo font is **Inter 600** with `-2.2` letter-spacing (built into the SVGs)
 
+### Logo Component (Next.js)
+
+Every app should use a shared `StaydLogo` component. Copy this into `components/ui/stayd-logo.tsx`:
+
+```tsx
+import Image from 'next/image'
+
+export function StaydLogo({ variant = 'dark' }: { variant?: 'light' | 'dark' }) {
+  const src = variant === 'dark'
+    ? '/brand/stayd-horizontal-white.svg'
+    : '/brand/stayd-horizontal-black.svg'
+  return (
+    <Image src={src} alt="stayd" width={250} height={49} className="h-7 w-auto" priority />
+  )
+}
+```
+
+**Placement rules:**
+- Always **top-right** of every screen
+- Fixed height: `h-7` (28px), width scales proportionally
+- `variant="dark"` on dark backgrounds, `variant="light"` on light backgrounds
+- In header bars: wrap in `flex items-center justify-between` with the page title on the left
+- On standalone pages: wrap in `<div className="flex justify-end py-4 px-2">`
+
 ---
 
 ## Colour Palette
