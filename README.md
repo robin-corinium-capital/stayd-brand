@@ -33,17 +33,21 @@ export function StaydLogo({ variant = 'dark' }: { variant?: 'light' | 'dark' }) 
     ? '/brand/stayd-horizontal-white.svg'
     : '/brand/stayd-horizontal-black.svg'
   return (
-    <Image src={src} alt="stayd" width={250} height={49} className="h-7 w-auto" priority />
+    <div className="flex justify-end px-2 py-4">
+      <Image src={src} alt="stayd" width={250} height={49} className="h-10 w-auto" priority />
+    </div>
   )
 }
 ```
 
+The component is **self-contained** — it renders its own right-aligned wrapper. Just drop `<StaydLogo />` at the top of any page.
+
 **Placement rules:**
 - Always **top-right** of every screen
-- Fixed height: `h-7` (28px), width scales proportionally
+- Fixed height: `h-10` (40px), width scales proportionally
 - `variant="dark"` on dark backgrounds, `variant="light"` on light backgrounds
-- In header bars: wrap in `flex items-center justify-between` with the page title on the left
-- On standalone pages: wrap in `<div className="flex justify-end py-4 px-2">`
+- The component includes its own `flex justify-end px-2 py-4` wrapper — no extra markup needed
+- In header bars with a page title, put both inside `flex items-center justify-between` (the component's inner div still handles right-alignment)
 
 ---
 
